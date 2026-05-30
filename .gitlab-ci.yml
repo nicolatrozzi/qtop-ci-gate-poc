@@ -1,0 +1,16 @@
+stages:
+  - test
+
+ci:
+  image: python:3.12-bookworm
+  stage: test
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends make
+  script:
+    - make ci
+  artifacts:
+    when: always
+    paths:
+      - artifacts/sample-gate/
+
